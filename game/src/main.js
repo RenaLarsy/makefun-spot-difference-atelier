@@ -1,6 +1,6 @@
 // main.js — boots Twinlight Atelier and wires the shell together:
 // game rules (game.js) <-> panels (panels.js) <-> HUD, overlay, sound.
-// Screenshot staging lives here too: ?shot=cover|harbor|reef|complete
+// Screenshot staging lives here too: ?shot=cover|harbor|winter|complete
 // freezes a real mid-game state so the maker's screenshots are honest
 // renders of this code, never mock-ups.
 
@@ -104,7 +104,56 @@ function refreshLevelMap() {
   }));
 }
 
-function showOverlay({ kicker, title, body, stars = 0, primary, secondary, showDifficulty = false }) {
+/**
+ * The atelier gallery: every picture as a real miniature render of its
+ * scene code. In the menu it doubles as level select (unlocked pictures
+ * are clickable); after the finale it becomes the tour wall, showing the
+ * stars each picture earned.
+ */
+function renderGallery(mode) {
+  const gallery = $('gallery');
+  gallery.replaceChildren();
+  gallery.hidden = !mode;
+  $('overlay-card').classList.toggle('wide', Boolean(mode));
+  if (!mode) return;
+  SCENES.forEach((scene, i) => {
+    const locked = mode === 'menu' && i > unlockedLevel;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'gallery-card' + (locked ? ' locked' : '');
+    card.disabled = locked;
+    card.setAttribute('aria-label', locked
+      ? `Level ${i + 1}: ${scene.name} (locked)`
+      : `Play level ${i + 1}: ${scene.name}`);
+    const thumb = document.createElement('canvas');
+    thumb.width = 160;
+    thumb.height = 120;
+    const tctx = thumb.getContext('2d');
+    tctx.scale(0.25, 0.25);
+    scene.paint(tctx, new Set());
+    const caption = document.createElement('span');
+    caption.className = 'gallery-name';
+    caption.textContent = `${i + 1}. ${scene.name}`;
+    const meta = document.createElement('span');
+    meta.className = 'gallery-meta';
+    const earned = game.starsByLevel[i] ?? 0;
+    meta.textContent = locked
+      ? 'Locked'
+      : earned
+        ? '★★★'.slice(0, earned) + '☆☆☆'.slice(earned)
+        : 'Not cleared yet';
+    card.append(thumb, caption, meta);
+    card.addEventListener('click', () => {
+      playButtonClick();
+      hideOverlay();
+      game.startLevel(i);
+    });
+    gallery.append(card);
+  });
+}
+
+function showOverlay({ kicker, title, body, stars = 0, primary, secondary, showDifficulty = false, gallery = null }) {
+  renderGallery(gallery);
   $('overlay-kicker').textContent = kicker;
   $('overlay-title').textContent = title;
   $('overlay-body').textContent = body;
@@ -133,7 +182,7 @@ function showOverlay({ kicker, title, body, stars = 0, primary, secondary, showD
       btn.addEventListener('click', () => {
         game.setDifficulty(diff.id);
         playButtonClick();
-        showOverlay({ kicker, title, body, stars, primary, secondary, showDifficulty });
+        showOverlay({ kicker, title, body, stars, primary, secondary, showDifficulty, gallery });
       });
       row.append(btn);
     }
@@ -154,10 +203,12 @@ function showMenu() {
     kicker: 'A spot-the-difference atelier',
     title: 'Find every change',
     body: 'Each picture hangs beside its twin, and the twin has been quietly altered. '
-      + 'Mark every difference before the clock runs out — six pictures, from a dawn harbour '
-      + 'to a sunken reef. Streaks multiply your score; misses cost seconds.',
+      + 'Mark every difference before the clock runs out — seven pictures, from a dawn harbour '
+      + 'to a winter night market. Streaks multiply your score; misses cost seconds. '
+      + 'Pick any unlocked picture in the gallery, or start the tour from the first.',
     primary: { label: 'Start hunting', action: () => { hideOverlay(); game.startCampaign(); } },
     showDifficulty: true,
+    gallery: 'menu',
   });
 }
 
@@ -244,15 +295,17 @@ function handleGameEvent(event) {
     case 'campaign-complete':
       playLevelFanfare();
       saveBestScore();
+      const tourStars = game.starsByLevel.reduce((sum, s) => sum + (s ?? 0), 0);
       showOverlay({
-        kicker: 'All six pictures cleared',
+        kicker: 'All seven pictures cleared · the tour wall',
         title: 'Master of the twin light',
-        body: `Campaign score ${event.totalScore.toLocaleString('en-US')}. `
-          + 'Every harbour, village, market, lane, clearing and reef gave up its secrets. '
-          + 'Hunt again on Sharp Eye for double score.',
+        body: `Campaign score ${event.totalScore.toLocaleString('en-US')} · ${tourStars} of 21 stars. `
+          + 'Every harbour, village, market, lane, clearing, reef and winter fair gave up its secrets. '
+          + 'Tap any picture to replay it, or hunt again on Sharp Eye for double score.',
         stars: event.stars,
         primary: { label: 'Hunt again', action: () => { hideOverlay(); game.startCampaign(); } },
         secondary: { label: 'Change difficulty', action: () => showMenu() },
+        gallery: 'tour',
       });
       break;
     case 'time-up':
@@ -293,6 +346,7 @@ function stageScreenshot(kind) {
     cover: { level: 3, found: 4, seconds: 72, streak: 4, hint: true, toast: 'Found — the bar sign changed colour! +285 · 4 to go' },
     harbor: { level: 0, found: 3, seconds: 96, streak: 3, hint: true, toast: 'Hint: look inside the dashed ring (2 left)' },
     reef: { level: 5, found: 5, seconds: 58, streak: 5, hint: false, toast: 'Found — the clam closed over its pearl! +340 · 4 to go' },
+    winter: { level: 6, found: 5, seconds: 64, streak: 5, hint: true, toast: 'Found — the cat left its crate! +355 · 4 to go' },
     complete: { level: 1, found: 7, seconds: 44, streak: 6, hint: false, toast: '' },
   };
   const stage = stages[kind] ?? stages.cover;

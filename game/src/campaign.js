@@ -1,4 +1,4 @@
-// campaign.js — the six pictures in order, how many differences each level
+// campaign.js — the seven pictures in order, how many differences each level
 // hides, how long the clock allows, and what each difficulty changes.
 // Early levels hide the obvious changes; later levels keep the subtle ones.
 
@@ -8,8 +8,12 @@ import { desertScene } from './scenes/desert.js';
 import { neonCityScene } from './scenes/neon-city.js';
 import { forestScene } from './scenes/forest.js';
 import { reefScene } from './scenes/reef.js';
+import { winterMarketScene } from './scenes/winter-market.js';
 
-export const SCENES = [harborScene, alpineScene, desertScene, neonCityScene, forestScene, reefScene];
+export const SCENES = [
+  harborScene, alpineScene, desertScene, neonCityScene,
+  forestScene, reefScene, winterMarketScene,
+];
 
 /** Differences hidden and seconds allowed, per level (index = level - 1). */
 export const LEVEL_PLAN = [
@@ -19,6 +23,7 @@ export const LEVEL_PLAN = [
   { differences: 8, seconds: 140 },
   { differences: 8, seconds: 130 },
   { differences: 9, seconds: 130 },
+  { differences: 9, seconds: 125 },
 ];
 
 export const DIFFICULTIES = {
