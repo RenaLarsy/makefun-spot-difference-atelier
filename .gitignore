@@ -1,0 +1,10 @@
+kit/
+kit.tar.gz
+api-kit.json
+out/
+out2/
+node_modules/
+*.log
+prompt.txt
+transcripts.tar.gz
+muse-usage.jsonl

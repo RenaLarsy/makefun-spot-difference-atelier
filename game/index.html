@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<meta name="description" content="Twinlight Atelier: a spot-the-difference hunt across six hand-painted pictures. Find every change between the original and its twin before the clock runs out.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p id="tagline">Spot the difference · six pictures, one sharp eye</p>
+      </div>
+    </div>
+    <nav id="level-map" aria-label="Levels"></nav>
+    <div id="masthead-actions">
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute sound (M)">♪</button>
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause (P)">❚❚</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card" id="hud-level">
+      <span class="hud-label" id="level-place">Level 1</span>
+      <strong id="level-name">Harbor at First Light</strong>
+    </div>
+    <div class="hud-card" id="hud-counter">
+      <span class="hud-label">Differences</span>
+      <strong><span id="found-count">0</span> found · <span id="remain-count">6</span> remain</strong>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card" id="hud-clock">
+      <span class="hud-label">Time</span>
+      <strong id="clock">2:30</strong>
+      <div id="clock-bar"><div id="clock-fill"></div></div>
+    </div>
+    <div class="hud-card" id="hud-score">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+      <span id="streak" aria-label="Streak"></span>
+    </div>
+    <div class="hud-card" id="hud-tools">
+      <button id="btn-hint" class="tool-btn" type="button">Hint <span id="hint-count">×3</span></button>
+      <button id="btn-lens" class="tool-btn" type="button" aria-pressed="false">Lens</button>
+      <button id="btn-blink" class="tool-btn" type="button">Hold: Blink</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panel-frame">
+      <figcaption><span class="panel-tag tag-original">Original</span></figcaption>
+      <canvas id="panel-left" width="640" height="480" aria-label="Original picture. Click a spot that differs from the twin."></canvas>
+    </figure>
+    <div id="stage-divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel-frame">
+      <figcaption><span class="panel-tag tag-twin">Twin</span></figcaption>
+      <canvas id="panel-right" width="640" height="480" aria-label="Twin picture with hidden differences. Click a spot that differs from the original."></canvas>
+    </figure>
+    <div id="toast" role="status"></div>
+
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">Twinlight Atelier</p>
+        <h2 id="overlay-title">Find every change</h2>
+        <p id="overlay-body"></p>
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <div id="difficulty-row" role="radiogroup" aria-label="Difficulty"></div>
+        <div id="overlay-actions">
+          <button id="btn-primary" class="primary-btn" type="button">Start hunting</button>
+          <button id="btn-secondary" class="ghost-btn" type="button" hidden>Replay level</button>
+        </div>
+        <p id="overlay-help">Click either picture to mark a difference. Keys: arrows + Enter hunt, H hint, hold B blink-compare, L lens, P pause.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <span id="footer-tip">Tip: differences hide in colour swaps, missing objects and small details — sweep one picture region at a time.</span>
+    <span id="best-score"></span>
+  </footer>
+  <p id="announcer" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
