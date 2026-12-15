@@ -1,6 +1,6 @@
 // main.js — boots Twinlight Atelier and wires the shell together:
 // game rules (game.js) <-> panels (panels.js) <-> HUD, overlay, sound.
-// Screenshot staging lives here too: ?shot=cover|glasshouse|winter|complete
+// Screenshot staging lives here too: ?shot=cover|glasshouse|winter|train|complete
 // freezes a real mid-game state so the maker's screenshots are honest
 // renders of this code, never mock-ups.
 
@@ -210,8 +210,8 @@ function showMenu() {
     kicker: 'A spot-the-difference atelier',
     title: 'Find every change',
     body: 'Each picture hangs beside its twin, and the twin has been quietly altered. '
-      + 'Mark every difference before the clock runs out — nine pictures, from a dawn harbour '
-      + 'to a clockwork glasshouse at dusk. Quick finds build a combo multiplier that cools '
+      + 'Mark every difference before the clock runs out — ten pictures, from a dawn harbour '
+      + 'to a midnight book train. Quick finds build a combo multiplier that cools '
       + 'if you dawdle; misses cost seconds and break it. '
       + 'Pick any unlocked picture in the gallery, or start the tour from the first.',
     primary: { label: 'Start hunting', action: () => { hideOverlay(); game.startCampaign(); } },
@@ -309,12 +309,12 @@ function handleGameEvent(event) {
       saveBestScore();
       const tourStars = game.starsByLevel.reduce((sum, s) => sum + (s ?? 0), 0);
       showOverlay({
-        kicker: 'All nine pictures cleared · the tour wall',
+        kicker: 'All ten pictures cleared · the tour wall',
         title: 'Master of the twin light',
-        body: `Campaign score ${event.totalScore.toLocaleString('en-US')} · ${tourStars} of 27 stars. `
+        body: `Campaign score ${event.totalScore.toLocaleString('en-US')} · ${tourStars} of 30 stars. `
           + 'Every harbour, village, market, lane, clearing, reef, winter fair, observatory '
-          + 'and clockwork glasshouse '
-          + 'gave up its secrets. '
+          + 'clockwork glasshouse and midnight book train '
+          + 'gave up their secrets. '
           + 'Tap any picture to replay it, or hunt again on Sharp Eye for double score.',
         stars: event.stars,
         primary: { label: 'Hunt again', action: () => { hideOverlay(); game.startCampaign(); } },
@@ -363,6 +363,7 @@ function stageScreenshot(kind) {
     reef: { level: 5, found: 5, seconds: 58, streak: 5, hint: false, toast: 'Found — the clam closed over its pearl! +340 · 4 to go' },
     glasshouse: { level: 8, found: 5, seconds: 59, streak: 5, hint: true, toast: 'Found — the big butterfly slipped out! +395 · 5 to go' },
     winter: { level: 6, found: 5, seconds: 64, streak: 5, hint: true, toast: 'Found — the cat left its crate! +355 · 4 to go' },
+    train: { level: 9, found: 5, seconds: 57, streak: 5, hint: true, toast: 'Found — the luggage-rack owl flew the carriage! +410 · 5 to go' },
     complete: { level: 1, found: 7, seconds: 44, streak: 6, hint: false, toast: '' },
   };
   const stage = stages[kind] ?? stages.cover;

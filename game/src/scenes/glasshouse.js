@@ -533,7 +533,7 @@ function paintGlasshouse(ctx, diffs) {
 export const glasshouseScene = {
   id: 'glasshouse',
   name: 'The Clockwork Glasshouse',
-  place: 'Level 9 · the grand finale, mind the gears',
+  place: 'Level 9 · mind the gears',
   paint: paintGlasshouse,
   differences: [
     { id: 'missing-butterfly', x: 152, y: 130, r: 38, label: 'the big butterfly slipped out' },
