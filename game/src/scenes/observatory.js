@@ -1,4 +1,4 @@
-// scenes/observatory.js — "Observatory on Comet Hill", the grand finale.
+// scenes/observatory.js — "Observatory on Comet Hill", the penultimate picture.
 // A copper dome under a ringed planet and a passing comet, an astronomer
 // at her tripod, an owl on a pine branch and a little glasshouse glowing
 // at the hill's edge. Ten differences hide in the sky and the grass alike:
@@ -459,7 +459,7 @@ function paintObservatory(ctx, diffs) {
 export const observatoryScene = {
   id: 'observatory',
   name: 'Observatory on Comet Hill',
-  place: 'Level 8 · the grand finale, mind the comet',
+  place: 'Level 8 · mind the comet',
   paint: paintObservatory,
   differences: [
     { id: 'missing-comet', x: 140, y: 84, r: 38, label: 'the comet never came' },

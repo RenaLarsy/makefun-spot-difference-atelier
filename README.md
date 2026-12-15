@@ -4,14 +4,16 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/RenaLarsy/makefun-spot-difference-atelier/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/RenaLarsy/makefun-spot-difference-atelier/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-**Twinlight Atelier** — a spot-the-difference hunt across eight hand-painted
+**Twinlight Atelier** — a spot-the-difference hunt across nine hand-painted
 pictures: a dawn harbour, an alpine village, an oasis market, a rainy neon
 lane, an autumn cabin clearing, a sunken reef, a winter night market under
-falling snow, and a grand-finale observatory on a comet hill beneath a
-ringed planet. Every scene is drawn from code on canvas (no image files,
-no network), and its twin hides 6–10 quiet changes: colour swaps, missing
-objects, a flipped crescent moon, a cat that left its crate, a snowman who
-swapped his scarf, a comet that never came.
+falling snow, an observatory on a comet hill beneath a ringed planet, and
+a grand-finale clockwork glasshouse at dusk, all brass gears, hanging
+lanterns and a giant orchid. Every scene is drawn from code on canvas (no
+image files, no network), and its twin hides 6–10 quiet changes: colour
+swaps, missing objects, a flipped crescent moon, a cat that left its crate,
+a snowman who swapped his scarf, a comet that never came, a great gear
+that turned while you blinked.
 
 - Click either panel to mark a difference; gold rings and sparkle bursts
   confirm a find on both pictures, misses cost seconds and break your combo.
