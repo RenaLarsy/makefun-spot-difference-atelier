@@ -388,7 +388,7 @@ function paintBookTrain(ctx, diffs) {
 export const bookTrainScene = {
   id: 'book-train',
   name: 'The Midnight Book Train',
-  place: 'Level 10 · the last carriage, tea is served',
+  place: 'Level 10 · tea is served in the last carriage',
   paint: paintBookTrain,
   differences: [
     { id: 'missing-owl', x: 178, y: 34, r: 38, label: 'the luggage-rack owl flew the carriage' },
