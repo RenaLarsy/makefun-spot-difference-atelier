@@ -1,4 +1,4 @@
-// campaign.js — the seven pictures in order, how many differences each level
+// campaign.js — the eight pictures in order, how many differences each level
 // hides, how long the clock allows, and what each difficulty changes.
 // Early levels hide the obvious changes; later levels keep the subtle ones.
 
@@ -9,10 +9,11 @@ import { neonCityScene } from './scenes/neon-city.js';
 import { forestScene } from './scenes/forest.js';
 import { reefScene } from './scenes/reef.js';
 import { winterMarketScene } from './scenes/winter-market.js';
+import { observatoryScene } from './scenes/observatory.js';
 
 export const SCENES = [
   harborScene, alpineScene, desertScene, neonCityScene,
-  forestScene, reefScene, winterMarketScene,
+  forestScene, reefScene, winterMarketScene, observatoryScene,
 ];
 
 /** Differences hidden and seconds allowed, per level (index = level - 1). */
@@ -24,15 +25,17 @@ export const LEVEL_PLAN = [
   { differences: 8, seconds: 130 },
   { differences: 9, seconds: 130 },
   { differences: 9, seconds: 125 },
+  { differences: 10, seconds: 125 },
 ];
 
 export const DIFFICULTIES = {
   cozy: {
     id: 'cozy',
     name: 'Cozy',
-    blurb: 'Generous clock, 4 hints, gentle misses.',
+    blurb: 'Generous clock, 4 hints, gentle misses, lazy combo.',
     timeScale: 1.45,
     hints: 4,
+    comboWindowSeconds: 18,
     missPenaltySeconds: 3,
     scoreScale: 1,
   },
@@ -42,6 +45,7 @@ export const DIFFICULTIES = {
     blurb: 'The intended hunt: 3 hints, misses cost 5 seconds.',
     timeScale: 1,
     hints: 3,
+    comboWindowSeconds: 13,
     missPenaltySeconds: 5,
     scoreScale: 1.5,
   },
@@ -51,6 +55,7 @@ export const DIFFICULTIES = {
     blurb: 'Tight clock, 2 hints, misses cost 8 seconds, double score.',
     timeScale: 0.72,
     hints: 2,
+    comboWindowSeconds: 9,
     missPenaltySeconds: 8,
     scoreScale: 2.2,
   },

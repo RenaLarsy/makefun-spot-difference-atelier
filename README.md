@@ -4,17 +4,19 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/RenaLarsy/makefun-spot-difference-atelier/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/RenaLarsy/makefun-spot-difference-atelier/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-**Twinlight Atelier** — a spot-the-difference hunt across seven hand-painted
+**Twinlight Atelier** — a spot-the-difference hunt across eight hand-painted
 pictures: a dawn harbour, an alpine village, an oasis market, a rainy neon
-lane, an autumn cabin clearing, a sunken reef and a winter night market
-finale under falling snow. Every scene is drawn from code on canvas (no
-image files, no network), and its twin hides 6–9 quiet changes: colour
-swaps, missing objects, a flipped crescent moon, a cat that left its crate,
-a snowman who swapped his scarf.
+lane, an autumn cabin clearing, a sunken reef, a winter night market under
+falling snow, and a grand-finale observatory on a comet hill beneath a
+ringed planet. Every scene is drawn from code on canvas (no image files,
+no network), and its twin hides 6–10 quiet changes: colour swaps, missing
+objects, a flipped crescent moon, a cat that left its crate, a snowman who
+swapped his scarf, a comet that never came.
 
 - Click either panel to mark a difference; gold rings and sparkle bursts
-  confirm a find on both pictures, misses cost seconds and break your streak.
-- Streak multiplier, countdown clock with low-time pulse, progress pips,
+  confirm a find on both pictures, misses cost seconds and break your combo.
+- Combo multiplier with a cooling window (quick finds keep it hot, dawdling
+  or a miss resets it), countdown clock with low-time pulse, progress pips,
   three difficulties (Cozy / Classic / Sharp Eye), star ratings per level.
 - A picture gallery in the menu — every scene as a live miniature render —
   doubles as level select for unlocked pictures, and becomes the tour wall

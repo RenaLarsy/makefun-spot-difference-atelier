@@ -1,6 +1,6 @@
 // main.js — boots Twinlight Atelier and wires the shell together:
 // game rules (game.js) <-> panels (panels.js) <-> HUD, overlay, sound.
-// Screenshot staging lives here too: ?shot=cover|harbor|winter|complete
+// Screenshot staging lives here too: ?shot=cover|observatory|winter|complete
 // freezes a real mid-game state so the maker's screenshots are honest
 // renders of this code, never mock-ups.
 
@@ -59,7 +59,7 @@ function refreshHud() {
   $('found-count').textContent = game.foundCount;
   $('remain-count').textContent = game.remainingCount;
   $('score').textContent = (game.totalScore + (game.phase === 'level-complete' || game.phase === 'campaign-complete' ? 0 : game.score)).toLocaleString('en-US');
-  $('streak').textContent = game.streak >= 2 ? `🔥 streak ×${game.streak}` : '';
+  refreshStreak();
   $('hint-count').textContent = `×${game.hintsLeft}`;
   $('btn-hint').disabled = game.hintsLeft <= 0 || game.phase !== 'playing';
   const pips = $('pips');
@@ -71,7 +71,14 @@ function refreshHud() {
   refreshLevelMap();
 }
 
+function refreshStreak() {
+  $('streak').textContent = game.streak >= 2
+    ? `🔥 combo ×${game.streak} · ${Math.ceil(game.comboSecondsLeft)}s`
+    : game.streak === 1 ? `combo warming · ${Math.ceil(game.comboSecondsLeft)}s` : '';
+}
+
 function refreshClock() {
+  refreshStreak();
   const clock = $('clock');
   clock.textContent = formatClock(game.secondsLeft);
   const low = game.phase === 'playing' && game.secondsLeft <= 15;
@@ -203,8 +210,9 @@ function showMenu() {
     kicker: 'A spot-the-difference atelier',
     title: 'Find every change',
     body: 'Each picture hangs beside its twin, and the twin has been quietly altered. '
-      + 'Mark every difference before the clock runs out — seven pictures, from a dawn harbour '
-      + 'to a winter night market. Streaks multiply your score; misses cost seconds. '
+      + 'Mark every difference before the clock runs out — eight pictures, from a dawn harbour '
+      + 'to an observatory under a comet. Quick finds build a combo multiplier that cools '
+      + 'if you dawdle; misses cost seconds and break it. '
       + 'Pick any unlocked picture in the gallery, or start the tour from the first.',
     primary: { label: 'Start hunting', action: () => { hideOverlay(); game.startCampaign(); } },
     showDifficulty: true,
@@ -274,6 +282,10 @@ function handleGameEvent(event) {
       showToast(`Hint: look inside the dashed ring (${event.hintsLeft} left)`);
       announce('Hint ring shown on both pictures.');
       break;
+    case 'combo-lost':
+      showToast(`Combo ×${event.lostStreak} cooled — find one fast to rebuild it`);
+      announce('Combo lost. Find a difference quickly to rebuild it.');
+      break;
     case 'clock-tick':
       playTick();
       break;
@@ -285,7 +297,7 @@ function handleGameEvent(event) {
         kicker: `${game.scene.name} · cleared`,
         title: 'Every change found!',
         body: `Level score ${event.levelScore.toLocaleString('en-US')} (time bonus +${event.timeBonus}). `
-          + `Best streak ×${game.bestStreak}, ${game.mistakes} miss${game.mistakes === 1 ? '' : 'es'}, `
+          + `Best combo ×${game.bestStreak}, ${game.mistakes} miss${game.mistakes === 1 ? '' : 'es'}, `
           + `${game.hintsUsed} hint${game.hintsUsed === 1 ? '' : 's'} used. Next picture: ${SCENES[game.levelIndex + 1].name}.`,
         stars: event.stars,
         primary: { label: 'Next picture', action: () => { hideOverlay(); game.nextLevel(); } },
@@ -297,10 +309,11 @@ function handleGameEvent(event) {
       saveBestScore();
       const tourStars = game.starsByLevel.reduce((sum, s) => sum + (s ?? 0), 0);
       showOverlay({
-        kicker: 'All seven pictures cleared · the tour wall',
+        kicker: 'All eight pictures cleared · the tour wall',
         title: 'Master of the twin light',
-        body: `Campaign score ${event.totalScore.toLocaleString('en-US')} · ${tourStars} of 21 stars. `
-          + 'Every harbour, village, market, lane, clearing, reef and winter fair gave up its secrets. '
+        body: `Campaign score ${event.totalScore.toLocaleString('en-US')} · ${tourStars} of 24 stars. `
+          + 'Every harbour, village, market, lane, clearing, reef, winter fair and observatory '
+          + 'gave up its secrets. '
           + 'Tap any picture to replay it, or hunt again on Sharp Eye for double score.',
         stars: event.stars,
         primary: { label: 'Hunt again', action: () => { hideOverlay(); game.startCampaign(); } },
@@ -345,6 +358,7 @@ function stageScreenshot(kind) {
   const stages = {
     cover: { level: 3, found: 4, seconds: 72, streak: 4, hint: true, toast: 'Found — the bar sign changed colour! +285 · 4 to go' },
     harbor: { level: 0, found: 3, seconds: 96, streak: 3, hint: true, toast: 'Hint: look inside the dashed ring (2 left)' },
+    observatory: { level: 7, found: 5, seconds: 61, streak: 5, hint: true, toast: 'Found — the comet never came! +380 · 5 to go' },
     reef: { level: 5, found: 5, seconds: 58, streak: 5, hint: false, toast: 'Found — the clam closed over its pearl! +340 · 4 to go' },
     winter: { level: 6, found: 5, seconds: 64, streak: 5, hint: true, toast: 'Found — the cat left its crate! +355 · 4 to go' },
     complete: { level: 1, found: 7, seconds: 44, streak: 6, hint: false, toast: '' },
@@ -377,7 +391,7 @@ function stageScreenshot(kind) {
     showOverlay({
       kicker: `${game.scene.name} · cleared`,
       title: 'Every change found!',
-      body: 'Level score 1,880 (time bonus +352). Best streak ×6, 1 miss, 1 hint used. '
+      body: 'Level score 1,880 (time bonus +352). Best combo ×6, 1 miss, 1 hint used. '
         + `Next picture: ${SCENES[2].name}.`,
       stars: 3,
       primary: { label: 'Next picture', action: () => {} },

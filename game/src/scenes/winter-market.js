@@ -1,4 +1,4 @@
-// scenes/winter-market.js — "Winter Night Market", the finale picture.
+// scenes/winter-market.js — "Winter Night Market", the penultimate picture.
 // Snow falls over striped stalls, a lit fir and a patient snowman while a
 // church clock watches. Differences hide in scarves, stars, bulbs and a
 // cat that slips away from its crate of baubles.
@@ -300,7 +300,7 @@ function paintWinterMarket(ctx, diffs) {
 export const winterMarketScene = {
   id: 'winter-market',
   name: 'Winter Night Market',
-  place: 'Level 7 · the finale, mind the snowman',
+  place: 'Level 7 · snow, stalls and a snowman',
   paint: paintWinterMarket,
   differences: [
     { id: 'missing-tree-star', x: 320, y: 104, r: 34, label: 'the fir lost its star' },

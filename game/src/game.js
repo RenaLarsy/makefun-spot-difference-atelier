@@ -1,7 +1,8 @@
 // game.js — the rules of Twinlight Atelier, kept apart from drawing.
 // A level hides N differences between two panels; the player marks them
-// before the clock runs out. Finds build a streak multiplier, misses cost
-// seconds, hints ring one unfound difference. The class emits events and
+// before the clock runs out. Finds build a streak multiplier that cools
+// if you dawdle (the combo window), misses cost seconds and break it,
+// hints ring one unfound difference. The class emits events and
 // the shell (main.js) turns them into sound, markers and HUD updates.
 
 import { SCENES, LEVEL_PLAN, DIFFICULTIES, chooseDifferences, starsForLevel } from './campaign.js';
@@ -23,6 +24,7 @@ export class TwinlightGame {
     this.foundIds = new Set();
     this.score = 0;
     this.streak = 0;
+    this.comboSecondsLeft = 0; // time before the streak cools to zero
     this.bestStreak = 0;
     this.mistakes = 0;
     this.hintsLeft = this.difficulty.hints;
@@ -66,6 +68,16 @@ export class TwinlightGame {
   /** Advance the clock; called once per animation frame while playing. */
   tick(dtSeconds) {
     if (this.phase !== 'playing') return;
+    // the combo cools: dawdle past the window and the streak resets,
+    // so a hot hand is worth more than a slow perfect sweep
+    if (this.streak > 0 && this.comboSecondsLeft > 0) {
+      this.comboSecondsLeft = Math.max(0, this.comboSecondsLeft - dtSeconds);
+      if (this.comboSecondsLeft <= 0) {
+        const lost = this.streak;
+        this.streak = 0;
+        if (lost >= 2) this.onEvent({ type: 'combo-lost', lostStreak: lost });
+      }
+    }
     this.secondsLeft = Math.max(0, this.secondsLeft - dtSeconds);
     const whole = Math.ceil(this.secondsLeft);
     if (whole !== this.lastTickSecond) {
@@ -101,6 +113,7 @@ export class TwinlightGame {
       }
       this.foundIds.add(nearest.id);
       this.streak++;
+      this.comboSecondsLeft = this.difficulty.comboWindowSeconds;
       this.bestStreak = Math.max(this.bestStreak, this.streak);
       if (this.hintTargetId === nearest.id) this.hintTargetId = null;
       const timeBonus = Math.round(this.secondsLeft * 0.6);
@@ -114,6 +127,7 @@ export class TwinlightGame {
       return 'found';
     }
     this.streak = 0;
+    this.comboSecondsLeft = 0;
     this.mistakes++;
     this.secondsLeft = Math.max(0, this.secondsLeft - this.difficulty.missPenaltySeconds);
     this.onEvent({
@@ -184,6 +198,7 @@ export class TwinlightGame {
     this.secondsTotal = plan.seconds;
     this.secondsLeft = secondsLeft;
     this.streak = streak;
+    this.comboSecondsLeft = 9;
     this.bestStreak = streak;
     this.score = 1240 + levelIndex * 640;
     this.totalScore = levelIndex * 900; // earlier pictures already banked
