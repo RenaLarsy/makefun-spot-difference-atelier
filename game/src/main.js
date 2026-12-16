@@ -1,6 +1,6 @@
 // main.js — boots Twinlight Atelier and wires the shell together:
 // game rules (game.js) <-> panels (panels.js) <-> HUD, overlay, sound.
-// Screenshot staging lives here too: ?shot=cover|glasshouse|winter|train|kite|carousel|complete
+// Screenshot staging lives here too: ?shot=cover|glasshouse|winter|train|kite|carousel|regatta|complete
 // freezes a real mid-game state so the maker's screenshots are honest
 // renders of this code, never mock-ups.
 
@@ -210,8 +210,8 @@ function showMenu() {
     kicker: 'A spot-the-difference atelier',
     title: 'Find every change',
     body: 'Each picture hangs beside its twin, and the twin has been quietly altered. '
-      + 'Mark every difference before the clock runs out — twelve pictures, from a dawn harbour '
-      + 'to a moonlit carousel. Quick finds build a combo multiplier that cools '
+      + 'Mark every difference before the clock runs out — thirteen pictures, from a dawn harbour '
+      + 'to a sunrise balloon regatta. Quick finds build a combo multiplier that cools '
       + 'if you dawdle; misses cost seconds and break it. '
       + 'Pick any unlocked picture in the gallery, or start the tour from the first.',
     primary: { label: 'Start hunting', action: () => { hideOverlay(); game.startCampaign(); } },
@@ -309,11 +309,12 @@ function handleGameEvent(event) {
       saveBestScore();
       const tourStars = game.starsByLevel.reduce((sum, s) => sum + (s ?? 0), 0);
       showOverlay({
-        kicker: 'All twelve pictures cleared · the tour wall',
+        kicker: 'All thirteen pictures cleared · the tour wall',
         title: 'Master of the twin light',
-        body: `Campaign score ${event.totalScore.toLocaleString('en-US')} · ${tourStars} of 36 stars. `
+        body: `Campaign score ${event.totalScore.toLocaleString('en-US')} · ${tourStars} of 39 stars. `
           + 'Every harbour, village, market, lane, clearing, reef, winter fair, observatory, '
-          + 'clockwork glasshouse, midnight book train, kite festival and moonlit carousel '
+          + 'clockwork glasshouse, midnight book train, kite festival, moonlit carousel '
+          + 'and sunrise balloon regatta '
           + 'gave up their secrets. '
           + 'Tap any picture to replay it, or hunt again on Sharp Eye for double score.',
         stars: event.stars,
@@ -366,6 +367,7 @@ function stageScreenshot(kind) {
     train: { level: 9, found: 5, seconds: 57, streak: 5, hint: true, toast: 'Found — the luggage-rack owl flew the carriage! +410 · 5 to go' },
     kite: { level: 10, found: 5, seconds: 54, streak: 5, hint: true, toast: 'Found — the fence cat wandered off! +425 · 5 to go' },
     carousel: { level: 11, found: 5, seconds: 51, streak: 5, hint: true, toast: 'Found — the red balloon slipped its knot! +440 · 5 to go' },
+    regatta: { level: 12, found: 5, seconds: 47, streak: 5, hint: true, toast: 'Found — a cat boarded the ferry! +440 · 5 to go' },
     complete: { level: 1, found: 7, seconds: 44, streak: 6, hint: false, toast: '' },
   };
   const stage = stages[kind] ?? stages.cover;
